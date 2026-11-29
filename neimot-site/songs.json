@@ -1,230 +1,190 @@
 [
  {
-  "name": "DREAMS",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/DREAMS.mp3"
+  "name": "נעימה משחקי קלפים",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A0%D7%A2%D7%99%D7%9E%D7%94%20%D7%9E%D7%A9%D7%97%D7%A7%D7%99%20%D7%A7%D7%9C%D7%A4%D7%99%D7%9D.mp3"
+ },
+ {
+  "name": "רבי שמעון",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A8%D7%91%D7%99%20%D7%A9%D7%9E%D7%A2%D7%95%D7%9F.mp3"
+ },
+ {
+  "name": "קפה אצל ברטה",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A7%D7%A4%D7%94%20%D7%90%D7%A6%D7%9C%20%D7%91%D7%A8%D7%98%D7%94.mp3"
+ },
+ {
+  "name": "אני חי למענך",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%A0%D7%99%20%D7%97%D7%99%20%D7%9C%D7%9E%D7%A2%D7%A0%D7%9A.mp3"
+ },
+ {
+  "name": "דווירה אריאל",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%93%D7%95%D7%95%D7%99%D7%A8%D7%94%20%D7%90%D7%A8%D7%99%D7%90%D7%9C.mp3"
+ },
+ {
+  "name": "נעימת החופש",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A0%D7%A2%D7%99%D7%9E%D7%AA%20%D7%94%D7%97%D7%95%D7%A4%D7%A9.mp3"
+ },
+ {
+  "name": "אני אוהב אותך לאה ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%A0%D7%99%20%D7%90%D7%95%D7%94%D7%91%20%D7%90%D7%95%D7%AA%D7%9A%20%D7%9C%D7%90%D7%94%20.mp3"
+ },
+ {
+  "name": "הוי שושנה ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%94%D7%95%D7%99%20%D7%A9%D7%95%D7%A9%D7%A0%D7%94%20.mp3"
+ },
+ {
+  "name": "הומיה 2026",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%94%D7%95%D7%9E%D7%99%D7%94%202026.mp3"
+ },
+ {
+  "name": "זכרון אחרון ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%96%D7%9B%D7%A8%D7%95%D7%9F%20%D7%90%D7%97%D7%A8%D7%95%D7%9F%20.mp3"
+ },
+ {
+  "name": "חמותי ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%97%D7%9E%D7%95%D7%AA%D7%99%20.mp3"
+ },
+ {
+  "name": "לאן את ממהרת",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9C%D7%90%D7%9F%20%D7%90%D7%AA%20%D7%9E%D7%9E%D7%94%D7%A8%D7%AA.mp3"
+ },
+ {
+  "name": "לה לילי לה לי ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9C%D7%94%20%D7%9C%D7%99%D7%9C%D7%99%20%D7%9C%D7%94%20%D7%9C%D7%99%20.mp3"
+ },
+ {
+  "name": "מסך עשן ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9E%D7%A1%D7%9A%20%D7%A2%D7%A9%D7%9F%20.mp3"
+ },
+ {
+  "name": "מת אב ומת אלול ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9E%D7%AA%20%D7%90%D7%91%20%D7%95%D7%9E%D7%AA%20%D7%90%D7%9C%D7%95%D7%9C%20.mp3"
+ },
+ {
+  "name": "נעימת החול השקט",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A0%D7%A2%D7%99%D7%9E%D7%AA%20%D7%94%D7%97%D7%95%D7%9C%20%D7%94%D7%A9%D7%A7%D7%98.mp3"
+ },
+ {
+  "name": "נעימת הים",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A0%D7%A2%D7%99%D7%9E%D7%AA%20%D7%94%D7%99%D7%9D.mp3"
+ },
+ {
+  "name": "נעימת הרוכלים",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A0%D7%A2%D7%99%D7%9E%D7%AA%20%D7%94%D7%A8%D7%95%D7%9B%D7%9C%D7%99%D7%9D.mp3"
+ },
+ {
+  "name": "צלצולי פעמונים ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A6%D7%9C%D7%A6%D7%95%D7%9C%D7%99%20%D7%A4%D7%A2%D7%9E%D7%95%D7%A0%D7%99%D7%9D%20.mp3"
+ },
+ {
+  "name": "חלום הופך למציאות",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%97%D7%9C%D7%95%D7%9D%20%D7%94%D7%95%D7%A4%D7%9A%20%D7%9C%D7%9E%D7%A6%D7%99%D7%90%D7%95%D7%AA.mp3"
+ },
+ {
+  "name": "כינור דוד ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9B%D7%99%D7%A0%D7%95%D7%A8%20%D7%93%D7%95%D7%93%20.mp3"
+ },
+ {
+  "name": "אלעיין",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%9C%D7%A2%D7%99%D7%99%D7%9F.mp3"
+ },
+ {
+  "name": "את איתי אני לא לבד",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%AA%20%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%A0%D7%99%20%D7%9C%D7%90%20%D7%9C%D7%91%D7%93.mp3"
+ },
+ {
+  "name": "נעימה זה הזמן לסלוח",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A0%D7%A2%D7%99%D7%9E%D7%94%20%D7%96%D7%94%20%D7%94%D7%96%D7%9E%D7%9F%20%D7%9C%D7%A1%D7%9C%D7%95%D7%97.mp3"
+ },
+ {
+  "name": "בדרך אל הכפר ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%91%D7%93%D7%A8%D7%9A%20%D7%90%D7%9C%20%D7%94%D7%9B%D7%A4%D7%A8%20.mp3"
  },
  {
   "name": "ELVADA",
   "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/ELVADA.mp3"
  },
  {
+  "name": "השיר הבא ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%94%D7%A9%D7%99%D7%A8%20%D7%94%D7%91%D7%90%20.mp3"
+ },
+ {
+  "name": "אובדן התמימות",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%95%D7%91%D7%93%D7%9F%20%D7%94%D7%AA%D7%9E%D7%99%D7%9E%D7%95%D7%AA.mp3"
+ },
+ {
+  "name": "בודד בעיר הגדולה",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%91%D7%95%D7%93%D7%93%20%D7%91%D7%A2%D7%99%D7%A8%20%D7%94%D7%92%D7%93%D7%95%D7%9C%D7%94.mp3"
+ },
+ {
+  "name": "לילות האהבה",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9C%D7%99%D7%9C%D7%95%D7%AA%20%D7%94%D7%90%D7%94%D7%91%D7%94.mp3"
+ },
+ {
+  "name": "ערב יום שישי ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A2%D7%A8%D7%91%20%D7%99%D7%95%D7%9D%20%D7%A9%D7%99%D7%A9%D7%99%20.mp3"
+ },
+ {
+  "name": "תלווי אותי עכשיו",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%AA%D7%9C%D7%95%D7%95%D7%99%20%D7%90%D7%95%D7%AA%D7%99%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95.mp3"
+ },
+ {
+  "name": "בגדים ומתנות ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%91%D7%92%D7%93%D7%99%D7%9D%20%D7%95%D7%9E%D7%AA%D7%A0%D7%95%D7%AA%20.mp3"
+ },
+ {
+  "name": "זכרונות ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%96%D7%9B%D7%A8%D7%95%D7%A0%D7%95%D7%AA%20.mp3"
+ },
+ {
+  "name": "מרלן",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9E%D7%A8%D7%9C%D7%9F.mp3"
+ },
+ {
+  "name": "DREAMS",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/DREAMS.mp3"
+ },
+ {
   "name": "TAB-LE",
   "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/TAB-LE.mp3"
+ },
+ {
+  "name": "בית מזכוכית",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%91%D7%99%D7%AA%20%D7%9E%D7%96%D7%9B%D7%95%D7%9B%D7%99%D7%AA.mp3"
+ },
+ {
+  "name": "נעימת TaRab",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%A0%D7%A2%D7%99%D7%9E%D7%AA%20TaRab.mp3"
+ },
+ {
+  "name": "לקום ולעמוד",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9C%D7%A7%D7%95%D7%9D%20%D7%95%D7%9C%D7%A2%D7%9E%D7%95%D7%93.mp3"
+ },
+ {
+  "name": "למה לא ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%9C%D7%9E%D7%94%20%D7%9C%D7%90%20.mp3"
+ },
+ {
+  "name": "טוב לי איתך",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%98%D7%95%D7%91%20%D7%9C%D7%99%20%D7%90%D7%99%D7%AA%D7%9A.mp3"
+ },
+ {
+  "name": "אני חי למענך",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%A0%D7%99%20%D7%97%D7%99%20%D7%9C%D7%9E%D7%A2%D7%A0%D7%9A.mp3"
  },
  {
   "name": "TAKISN IBO",
   "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/TAKISN%20IBO.mp3"
  },
  {
-  "name": "\"\\327\\220\\327\\225\\327\\221\\327\\223\\327\\237 \\327\\224\\327\\252\\327\\236\\327\\231\\327\\236\\327\\225\\327\\252.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C225%5C327%5C221%5C327%5C223%5C327%5C237%20%5C327%5C224%5C327%5C252%5C327%5C236%5C327%5C231%5C327%5C236%5C327%5C225%5C327%5C252.mp3%22"
+  "name": "את מי את מנשקת",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%AA%20%D7%9E%D7%99%20%D7%90%D7%AA%20%D7%9E%D7%A0%D7%A9%D7%A7%D7%AA.mp3"
  },
  {
-  "name": "\"\\327\\220\\327\\234\\327\\242\\327\\231\\327\\231\\327\\237.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C234%5C327%5C242%5C327%5C231%5C327%5C231%5C327%5C237.mp3%22"
+  "name": "היי דלינה",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%94%D7%99%D7%99%20%D7%93%D7%9C%D7%99%D7%A0%D7%94.mp3"
  },
  {
-  "name": "\"\\327\\220\\327\\236\\327\\220 \\327\\231\\327\\247\\327\\250\\327\\224 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C236%5C327%5C220%20%5C327%5C231%5C327%5C247%5C327%5C250%5C327%5C224%20.mp3%22"
- },
- {
-  "name": "\"\\327\\220\\327\\240\\327\\231 \\327\\220\\327\\225\\327\\224\\327\\221 \\327\\220\\327\\225\\327\\252\\327\\232 \\327\\234\\327\\220\\327\\224 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C240%5C327%5C231%20%5C327%5C220%5C327%5C225%5C327%5C224%5C327%5C221%20%5C327%5C220%5C327%5C225%5C327%5C252%5C327%5C232%20%5C327%5C234%5C327%5C220%5C327%5C224%20.mp3%22"
- },
- {
-  "name": "\"\\327\\220\\327\\240\\327\\231 \\327\\227\\327\\231 \\327\\234\\327\\236\\327\\242\\327\\240\\327\\232.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C240%5C327%5C231%20%5C327%5C227%5C327%5C231%20%5C327%5C234%5C327%5C236%5C327%5C242%5C327%5C240%5C327%5C232.mp3%22"
- },
- {
-  "name": "\"\\327\\220\\327\\250\\327\\231\\327\\220\\327\\234 \\327\\221\\327\\225\\327\\251\\327\\220\\327\\222 \\327\\223\\327\\225\\327\\225\\327\\250\\327\\231\\327\\231\\327\\250\\327\\220 \\327\\250\\327\\222\\327\\225\\327\\242 (6).",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C250%5C327%5C231%5C327%5C220%5C327%5C234%20%5C327%5C221%5C327%5C225%5C327%5C251%5C327%5C220%5C327%5C222%20%5C327%5C223%5C327%5C225%5C327%5C225%5C327%5C250%5C327%5C231%5C327%5C231%5C327%5C250%5C327%5C220%20%5C327%5C250%5C327%5C222%5C327%5C225%5C327%5C242%20%286%29.mp3%22"
- },
- {
-  "name": "\"\\327\\220\\327\\252 \\327\\220\\327\\231\\327\\252\\327\\231 \\327\\220\\327\\240\\327\\231 \\327\\234\\327\\220 \\327\\234\\327\\221\\327\\223.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C252%20%5C327%5C220%5C327%5C231%5C327%5C252%5C327%5C231%20%5C327%5C220%5C327%5C240%5C327%5C231%20%5C327%5C234%5C327%5C220%20%5C327%5C234%5C327%5C221%5C327%5C223.mp3%22"
- },
- {
-  "name": "\"\\327\\220\\327\\252 \\327\\236\\327\\231 \\327\\220\\327\\252 \\327\\236\\327\\240\\327\\251\\327\\247\\327\\252.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C252%20%5C327%5C236%5C327%5C231%20%5C327%5C220%5C327%5C252%20%5C327%5C236%5C327%5C240%5C327%5C251%5C327%5C247%5C327%5C252.mp3%22"
- },
- {
-  "name": "\"\\327\\220\\327\\252\\327\\224 \\327\\220\\327\\236\\327\\250\\327\\252 \\327\\234\\327\\231 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C220%5C327%5C252%5C327%5C224%20%5C327%5C220%5C327%5C236%5C327%5C250%5C327%5C252%20%5C327%5C234%5C327%5C231%20.mp3%22"
- },
- {
-  "name": "\"\\327\\221\\327\\222\\327\\223\\327\\231\\327\\235 \\327\\225\\327\\236\\327\\252\\327\\240\\327\\225\\327\\252 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C221%5C327%5C222%5C327%5C223%5C327%5C231%5C327%5C235%20%5C327%5C225%5C327%5C236%5C327%5C252%5C327%5C240%5C327%5C225%5C327%5C252%20.mp3%22"
- },
- {
-  "name": "\"\\327\\221\\327\\223\\327\\250\\327\\232 \\327\\220\\327\\234 \\327\\224\\327\\233\\327\\244\\327\\250 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C221%5C327%5C223%5C327%5C250%5C327%5C232%20%5C327%5C220%5C327%5C234%20%5C327%5C224%5C327%5C233%5C327%5C244%5C327%5C250%20.mp3%22"
- },
- {
-  "name": "\"\\327\\221\\327\\225\\327\\223\\327\\223 \\327\\221\\327\\242\\327\\231\\327\\250 \\327\\224\\327\\222\\327\\223\\327\\225\\327\\234\\327\\224.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C221%5C327%5C225%5C327%5C223%5C327%5C223%20%5C327%5C221%5C327%5C242%5C327%5C231%5C327%5C250%20%5C327%5C224%5C327%5C222%5C327%5C223%5C327%5C225%5C327%5C234%5C327%5C224.mp3%22"
- },
- {
-  "name": "\"\\327\\221\\327\\231\\327\\252 \\327\\236\\327\\226\\327\\233\\327\\225\\327\\233\\327\\231\\327\\252.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C221%5C327%5C231%5C327%5C252%20%5C327%5C236%5C327%5C226%5C327%5C233%5C327%5C225%5C327%5C233%5C327%5C231%5C327%5C252.mp3%22"
- },
- {
-  "name": "\"\\327\\222\\327\\225\\327\\220\\327\\234 \\327\\231\\327\\221\\327\\225\\327\\220.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C222%5C327%5C225%5C327%5C220%5C327%5C234%20%5C327%5C231%5C327%5C221%5C327%5C225%5C327%5C220.mp3%22"
- },
- {
-  "name": "\"\\327\\222\\327\\231'\\327\\240\\327\\224 \\327\\222\\327\\231'\\327\\240\\327\\224.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C222%5C327%5C231%27%5C327%5C240%5C327%5C224%20%5C327%5C222%5C327%5C231%27%5C327%5C240%5C327%5C224.mp3%22"
- },
- {
-  "name": "\"\\327\\223\\327\\225\\327\\225\\327\\231\\327\\250\\327\\224 \\327\\220\\327\\250\\327\\231\\327\\220\\327\\234.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C223%5C327%5C225%5C327%5C225%5C327%5C231%5C327%5C250%5C327%5C224%20%5C327%5C220%5C327%5C250%5C327%5C231%5C327%5C220%5C327%5C234.mp3%22"
- },
- {
-  "name": "\"\\327\\223\\327\\225\\327\\225\\327\\231\\327\\250\\327\\224 \\327\\222\\327\\225\\327\\234\\327\\224.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C223%5C327%5C225%5C327%5C225%5C327%5C231%5C327%5C250%5C327%5C224%20%5C327%5C222%5C327%5C225%5C327%5C234%5C327%5C224.mp3%22"
- },
- {
-  "name": "\"\\327\\223\\327\\227\\327\\234\\327\\242\\327\\231\\327\\225\\327\\240\\327\\247 \\327\\227\\327\\221\\327\\231\\327\\221\\327\\224.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C223%5C327%5C227%5C327%5C234%5C327%5C242%5C327%5C231%5C327%5C225%5C327%5C240%5C327%5C247%20%5C327%5C227%5C327%5C221%5C327%5C231%5C327%5C221%5C327%5C224.mp3%22"
- },
- {
-  "name": "\"\\327\\224\\327\\225\\327\\231 \\327\\251\\327\\225\\327\\251\\327\\240\\327\\224 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C224%5C327%5C225%5C327%5C231%20%5C327%5C251%5C327%5C225%5C327%5C251%5C327%5C240%5C327%5C224%20.mp3%22"
- },
- {
-  "name": "\"\\327\\224\\327\\225\\327\\236\\327\\231\\327\\224 2026.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C224%5C327%5C225%5C327%5C236%5C327%5C231%5C327%5C224%202026.mp3%22"
- },
- {
-  "name": "\"\\327\\224\\327\\231\\327\\231 \\327\\223\\327\\234\\327\\231\\327\\240\\327\\224.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C224%5C327%5C231%5C327%5C231%20%5C327%5C223%5C327%5C234%5C327%5C231%5C327%5C240%5C327%5C224.mp3%22"
- },
- {
-  "name": "\"\\327\\224\\327\\251\\327\\231\\327\\250 \\327\\224\\327\\221\\327\\220 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C224%5C327%5C251%5C327%5C231%5C327%5C250%20%5C327%5C224%5C327%5C221%5C327%5C220%20.mp3%22"
- },
- {
-  "name": "\"\\327\\226\\327\\233\\327\\250\\327\\225\\327\\237 \\327\\220\\327\\227\\327\\250\\327\\225\\327\\237 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C226%5C327%5C233%5C327%5C250%5C327%5C225%5C327%5C237%20%5C327%5C220%5C327%5C227%5C327%5C250%5C327%5C225%5C327%5C237%20.mp3%22"
- },
- {
-  "name": "\"\\327\\226\\327\\233\\327\\250\\327\\225\\327\\240\\327\\225\\327\\252 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C226%5C327%5C233%5C327%5C250%5C327%5C225%5C327%5C240%5C327%5C225%5C327%5C252%20.mp3%22"
- },
- {
-  "name": "\"\\327\\227\\327\\234\\327\\225\\327\\235 \\327\\224\\327\\225\\327\\244\\327\\232 \\327\\234\\327\\236\\327\\246\\327\\231\\327\\220\\327\\225\\327\\252.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C227%5C327%5C234%5C327%5C225%5C327%5C235%20%5C327%5C224%5C327%5C225%5C327%5C244%5C327%5C232%20%5C327%5C234%5C327%5C236%5C327%5C246%5C327%5C231%5C327%5C220%5C327%5C225%5C327%5C252.mp3%22"
- },
- {
-  "name": "\"\\327\\227\\327\\236\\327\\225\\327\\252\\327\\231 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C227%5C327%5C236%5C327%5C225%5C327%5C252%5C327%5C231%20.mp3%22"
- },
- {
-  "name": "\"\\327\\230\\327\\225\\327\\221 \\327\\234\\327\\231 \\327\\220\\327\\231\\327\\252\\327\\232.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C230%5C327%5C225%5C327%5C221%20%5C327%5C234%5C327%5C231%20%5C327%5C220%5C327%5C231%5C327%5C252%5C327%5C232.mp3%22"
- },
- {
-  "name": "\"\\327\\233\\327\\231\\327\\240\\327\\225\\327\\250 \\327\\223\\327\\225\\327\\223 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C233%5C327%5C231%5C327%5C240%5C327%5C225%5C327%5C250%20%5C327%5C223%5C327%5C225%5C327%5C223%20.mp3%22"
- },
- {
-  "name": "\"\\327\\234\\327\\220\\327\\237 \\327\\220\\327\\252 \\327\\236\\327\\236\\327\\224\\327\\250\\327\\252.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C234%5C327%5C220%5C327%5C237%20%5C327%5C220%5C327%5C252%20%5C327%5C236%5C327%5C236%5C327%5C224%5C327%5C250%5C327%5C252.mp3%22"
- },
- {
-  "name": "\"\\327\\234\\327\\224 \\327\\234\\327\\231\\327\\234\\327\\231 \\327\\234\\327\\224 \\327\\234\\327\\231 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C234%5C327%5C224%20%5C327%5C234%5C327%5C231%5C327%5C234%5C327%5C231%20%5C327%5C234%5C327%5C224%20%5C327%5C234%5C327%5C231%20.mp3%22"
- },
- {
-  "name": "\"\\327\\234\\327\\231\\327\\234\\327\\225\\327\\252 \\327\\224\\327\\220\\327\\224\\327\\221\\327\\224.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C234%5C327%5C231%5C327%5C234%5C327%5C225%5C327%5C252%20%5C327%5C224%5C327%5C220%5C327%5C224%5C327%5C221%5C327%5C224.mp3%22"
- },
- {
-  "name": "\"\\327\\234\\327\\236\\327\\224 \\327\\234\\327\\220 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C234%5C327%5C236%5C327%5C224%20%5C327%5C234%5C327%5C220%20.mp3%22"
- },
- {
-  "name": "\"\\327\\234\\327\\236\\327\\224 \\327\\234\\327\\220 \\327\\244\\327\\252\\327\\231\\327\\227.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C234%5C327%5C236%5C327%5C224%20%5C327%5C234%5C327%5C220%20%5C327%5C244%5C327%5C252%5C327%5C231%5C327%5C227.mp3%22"
- },
- {
-  "name": "\"\\327\\234\\327\\236\\327\\224 \\327\\234\\327\\220.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C234%5C327%5C236%5C327%5C224%20%5C327%5C234%5C327%5C220.mp3%22"
- },
- {
-  "name": "\"\\327\\234\\327\\247\\327\\225\\327\\235 \\327\\225\\327\\234\\327\\242\\327\\236\\327\\225\\327\\223.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C234%5C327%5C247%5C327%5C225%5C327%5C235%20%5C327%5C225%5C327%5C234%5C327%5C242%5C327%5C236%5C327%5C225%5C327%5C223.mp3%22"
- },
- {
-  "name": "\"\\327\\236\\327\\221\\327\\250\\327\\225\\327\\247 \\327\\242\\327\\234\\327\\2471.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C236%5C327%5C221%5C327%5C250%5C327%5C225%5C327%5C247%20%5C327%5C242%5C327%5C234%5C327%5C2471.mp3%22"
- },
- {
-  "name": "\"\\327\\236\\327\\241\\327\\232 \\327\\242\\327\\251\\327\\237 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C236%5C327%5C241%5C327%5C232%20%5C327%5C242%5C327%5C251%5C327%5C237%20.mp3%22"
- },
- {
-  "name": "\"\\327\\236\\327\\250\\327\\234\\327\\237.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C236%5C327%5C250%5C327%5C234%5C327%5C237.mp3%22"
- },
- {
-  "name": "\"\\327\\236\\327\\252 \\327\\220\\327\\221 \\327\\225\\327\\236\\327\\252 \\327\\220\\327\\234\\327\\225\\327\\234 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C236%5C327%5C252%20%5C327%5C220%5C327%5C221%20%5C327%5C225%5C327%5C236%5C327%5C252%20%5C327%5C220%5C327%5C234%5C327%5C225%5C327%5C234%20.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\224 \\327\\220\\327\\250\\327\\236\\327\\240\\327\\231\\327\\252.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C224%20%5C327%5C220%5C327%5C250%5C327%5C236%5C327%5C240%5C327%5C231%5C327%5C252.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\224 \\327\\226\\327\\224 \\327\\224\\327\\226\\327\\236\\327\\237 \\327\\234\\327\\241\\327\\234\\327\\225\\327\\227.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C224%20%5C327%5C226%5C327%5C224%20%5C327%5C224%5C327%5C226%5C327%5C236%5C327%5C237%20%5C327%5C234%5C327%5C241%5C327%5C234%5C327%5C225%5C327%5C227.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\224 \\327\\236\\327\\251\\327\\227\\327\\247\\327\\231 \\327\\247\\327\\234\\327\\244\\327\\231\\327\\235.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C224%20%5C327%5C236%5C327%5C251%5C327%5C227%5C327%5C247%5C327%5C231%20%5C327%5C247%5C327%5C234%5C327%5C244%5C327%5C231%5C327%5C235.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\224 \\327\\242\\327\\250\\327\\221\\327\\231\\327\\252.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C224%20%5C327%5C242%5C327%5C250%5C327%5C221%5C327%5C231%5C327%5C252.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\252 TaRab.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C252%20TaRab.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\252 \\327\\224\\327\\227\\327\\225\\327\\234 \\327\\224\\327\\251\\327\\247\\327\\230.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C252%20%5C327%5C224%5C327%5C227%5C327%5C225%5C327%5C234%20%5C327%5C224%5C327%5C251%5C327%5C247%5C327%5C230.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\252 \\327\\224\\327\\227\\327\\225\\327\\244\\327\\251.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C252%20%5C327%5C224%5C327%5C227%5C327%5C225%5C327%5C244%5C327%5C251.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\252 \\327\\224\\327\\231\\327\\235.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C252%20%5C327%5C224%5C327%5C231%5C327%5C235.mp3%22"
- },
- {
-  "name": "\"\\327\\240\\327\\242\\327\\231\\327\\236\\327\\252 \\327\\224\\327\\250\\327\\225\\327\\233\\327\\234\\327\\231\\327\\235.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C240%5C327%5C242%5C327%5C231%5C327%5C236%5C327%5C252%20%5C327%5C224%5C327%5C250%5C327%5C225%5C327%5C233%5C327%5C234%5C327%5C231%5C327%5C235.mp3%22"
- },
- {
-  "name": "\"\\327\\242\\327\\250\\327\\221 \\327\\231\\327\\225\\327\\235 \\327\\251\\327\\231\\327\\251\\327\\231 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C242%5C327%5C250%5C327%5C221%20%5C327%5C231%5C327%5C225%5C327%5C235%20%5C327%5C251%5C327%5C231%5C327%5C251%5C327%5C231%20.mp3%22"
- },
- {
-  "name": "\"\\327\\246\\327\\234\\327\\246\\327\\225\\327\\234\\327\\231 \\327\\244\\327\\242\\327\\236\\327\\225\\327\\240\\327\\231\\327\\235 .",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C246%5C327%5C234%5C327%5C246%5C327%5C225%5C327%5C234%5C327%5C231%20%5C327%5C244%5C327%5C242%5C327%5C236%5C327%5C225%5C327%5C240%5C327%5C231%5C327%5C235%20.mp3%22"
- },
- {
-  "name": "\"\\327\\247\\327\\244\\327\\224 \\327\\220\\327\\246\\327\\234 \\327\\221\\327\\250\\327\\230\\327\\224.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C247%5C327%5C244%5C327%5C224%20%5C327%5C220%5C327%5C246%5C327%5C234%20%5C327%5C221%5C327%5C250%5C327%5C230%5C327%5C224.mp3%22"
- },
- {
-  "name": "\"\\327\\250\\327\\221\\327\\231 \\327\\251\\327\\236\\327\\242\\327\\225\\327\\237.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C250%5C327%5C221%5C327%5C231%20%5C327%5C251%5C327%5C236%5C327%5C242%5C327%5C225%5C327%5C237.mp3%22"
- },
- {
-  "name": "\"\\327\\252\\327\\234\\327\\225\\327\\225\\327\\231 \\327\\220\\327\\225\\327\\252\\327\\231 \\327\\242\\327\\233\\327\\251\\327\\231\\327\\225.",
-  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%22%5C327%5C252%5C327%5C234%5C327%5C225%5C327%5C225%5C327%5C231%20%5C327%5C220%5C327%5C225%5C327%5C252%5C327%5C231%20%5C327%5C242%5C327%5C233%5C327%5C251%5C327%5C231%5C327%5C225.mp3%22"
+  "name": "אתה אמרת לי ",
+  "url": "https://raw.githubusercontent.com/david24101942-NEIMOT/NEIMOT-ELI/main/%D7%90%D7%AA%D7%94%20%D7%90%D7%9E%D7%A8%D7%AA%20%D7%9C%D7%99%20.mp3"
  }
 ]
