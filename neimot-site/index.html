@@ -10,6 +10,7 @@
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 
   <style>
     /* עיגון מלא ויציב של תמונת הרקע כך שתשאר סטטית לחלוטין במקום */
@@ -690,6 +691,21 @@
   <div class="grid-container" id="songsContainer"></div>
 
   <!-- Modal Admin Panel -->
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-content" style="max-width:420px">
+      <div class="modal-header">
+        <h3>כניסת מנהל</h3>
+        <button class="close-btn" onclick="closeAdminLogin()">&times;</button>
+      </div>
+      <div class="form-section">
+        <div class="form-group"><input type="email" id="adminEmail" placeholder="אימייל של המנהל" autocomplete="username"></div>
+        <div class="form-group"><input type="password" id="adminPass" placeholder="סיסמה" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
+        <button class="save-btn" onclick="doAdminLogin()">כניסה</button>
+        <p id="adminLoginMsg" style="margin-top:10px;color:#ffb4b4"></p>
+      </div>
+    </div>
+  </div>
+
   <div class="modal" id="adminModal">
     <div class="modal-content">
       <div class="modal-header">
@@ -703,6 +719,12 @@
           <input type="text" id="songUrlInput" placeholder="הדבק כאן את הקישור מ-GitHub...">
         </div>
         <button class="save-btn" onclick="addSongAutomatic()">הוסף שיר</button>
+      </div>
+
+      <div class="form-section">
+        <h4>גיבוי ויציאה</h4>
+        <button class="save-btn" onclick="downloadSongsBackup()">📥 הורד גיבוי של רשימת השירים (songs.json)</button>
+        <button class="save-btn" style="margin-top:8px;background:#555" onclick="adminLogout()">יציאה מניהול</button>
       </div>
 
       <div class="admin-song-list">
@@ -754,7 +776,26 @@
     let currentlyPlayingSongId = null;
     let activeCommentSongId = null;
 
-    const ADMIN_ENCODED = "VEFMSTIwMjY=";
+    /* רשימת השירים מגיעה מ-Firebase. אם Firebase לא עונה (חסימה, תקלה, אין אינטרנט למסד),
+       מוצגת רשימת גיבוי: קודם הרשימה האחרונה שנשמרה במכשיר, ואם אין - הקובץ songs.json באתר.
+       כך השירים לא נעלמים אף פעם. */
+    const SONGS_CACHE_KEY = 'tiamo_songs_cache';
+    let gotServerSongs = false;
+    let usingBackup = false;
+
+    async function loadBackupSongs(reason) {
+      if (gotServerSongs || usingBackup) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(SONGS_CACHE_KEY) || '[]'); } catch (e) { list = []; }
+      if (!list.length) {
+        try { const r = await fetch('songs.json', { cache: 'no-store' }); if (r.ok) list = await r.json(); } catch (e) { list = []; }
+      }
+      if (gotServerSongs || !Array.isArray(list) || !list.length) return;
+      usingBackup = true;
+      console.warn('[songs] רשימת גיבוי (' + reason + ')');
+      useSongs(list.map((s, i) => ({ id: s.id || ('backup-' + i), name: s.name || 'ללא שם', url: s.url || '', likes: 0, comments: [], backup: true })));
+    }
+    setTimeout(() => loadBackupSongs('timeout'), 8000);
 
     db.collection("songs").orderBy("createdAt", "asc").onSnapshot((snapshot) => {
       let serverSongs = [];
@@ -769,7 +810,16 @@
           createdAt: data.createdAt
         });
       });
+      if (!serverSongs.length) { loadBackupSongs('empty'); return; }
+      gotServerSongs = true; usingBackup = false;
+      try { localStorage.setItem(SONGS_CACHE_KEY, JSON.stringify(serverSongs.map((x) => ({ id: x.id, name: x.name, url: x.url })))); } catch (e) { /* אין מקום */ }
+      useSongs(serverSongs);
+    }, (err) => {
+      console.error('[songs] Firebase:', err);
+      loadBackupSongs('error');
+    });
 
+    function useSongs(serverSongs) {
       let savedOrder = localStorage.getItem('tiamo_user_song_order');
       if (savedOrder) {
         try {
@@ -798,7 +848,7 @@
 
       renderSongs();
       renderAdminList();
-    });
+    }
 
     let autoScrollInterval = null;
 
@@ -1240,15 +1290,37 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
     }
 
+    /* כניסת מנהל: חשבון מנהל ב-Firebase Authentication (אימייל וסיסמה).
+       רק מנהל מחובר יכול להוסיף ולמחוק שירים (כך מוגדר גם בכללי Firestore). */
     function checkAdminPassword() {
-      let password = prompt("אנא הזן סיסמת ניהול:");
-      if (password === null) return;
-      
-      if (btoa(password.trim()) === ADMIN_ENCODED) {
-        openAdmin();
-      } else {
-        alert("סיסמה שגויה!");
+      if (firebase.auth().currentUser) { openAdmin(); return; }
+      document.getElementById('adminLoginModal').style.display = 'flex';
+      document.getElementById('adminLoginMsg').textContent = '';
+      setTimeout(() => document.getElementById('adminEmail').focus(), 50);
+    }
+    function closeAdminLogin() { document.getElementById('adminLoginModal').style.display = 'none'; }
+    async function doAdminLogin() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      const msg = document.getElementById('adminLoginMsg');
+      if (!email || !pass) { msg.textContent = 'נא למלא אימייל וסיסמה'; return; }
+      msg.textContent = 'מתחבר...';
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email, pass);
+        document.getElementById('adminPass').value = '';
+        closeAdminLogin(); openAdmin();
+      } catch (e) {
+        msg.textContent = (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') ? 'אימייל או סיסמה שגויים' : ('הכניסה נכשלה: ' + (e.code || e.message));
       }
+    }
+    async function adminLogout() { await firebase.auth().signOut(); closeAdmin(); }
+    /* גיבוי: מוריד את רשימת השירים הנוכחית כקובץ songs.json, להעלאה לאתר (תיקייה neimot-site) */
+    function downloadSongsBackup() {
+      const list = songs.filter((x) => !x.backup).map((x) => ({ name: x.name, url: x.url }));
+      if (!list.length) { alert('אין רשימה מ-Firebase לגבות כרגע'); return; }
+      const blob = new Blob([JSON.stringify(list, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'songs.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }
 
     function openAdmin() {
@@ -1276,13 +1348,15 @@
       let decodedFileName = decodeURIComponent(encodedFileName);
       let cleanSongName = decodedFileName.replace(/\.mp3$/i, '');
 
-      await db.collection("songs").add({
-        name: cleanSongName,
-        url: rawUrl,
-        likes: 0,
-        comments: [],
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      try {
+        await db.collection("songs").add({
+          name: cleanSongName,
+          url: rawUrl,
+          likes: 0,
+          comments: [],
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (e) { alert('ההוספה נכשלה: ' + (e.code === 'permission-denied' ? 'צריך להתחבר כמנהל' : e.message)); return; }
 
       document.getElementById('songUrlInput').value = '';
       alert(`השיר "${cleanSongName}" נוסף בהצלחה ויתעדכן מיידית בכל המכשירים!`);
@@ -1290,7 +1364,8 @@
 
     async function deleteSong(id) {
       if (confirm("האם אתה בטוח שברצונך למחוק שיר זה ואת כל הפידבקים שלו?")) {
-        await db.collection("songs").doc(id).delete();
+        try { await db.collection("songs").doc(id).delete(); }
+        catch (e) { alert('המחיקה נכשלה: ' + (e.code === 'permission-denied' ? 'צריך להתחבר כמנהל' : e.message)); }
       }
     }
 
