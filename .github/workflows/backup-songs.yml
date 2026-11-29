@@ -1,0 +1,50 @@
+# גיבוי אוטומטי של רשימת השירים: פעם ביום הרשימה מ-Firebase נשמרת ב-neimot-site/songs.json
+# (רשימת הגיבוי שהאתר מציג אם Firebase לא זמין). אם אין שינוי - לא נשמר כלום.
+name: גיבוי רשימת השירים
+on:
+  schedule:
+    - cron: '17 1 * * *'   # כל יום ב-03:17 / 04:17 שעון ישראל
+  workflow_dispatch:        # הפעלה ידנית: Actions -> גיבוי רשימת השירים -> Run workflow
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: הורדת הרשימה מ-Firebase
+        run: |
+          cat > /tmp/backup.mjs <<'JS'
+          import fs from 'node:fs';
+          const KEY = 'AIzaSyBlAp4pQsdFF5Irswhtn_jSATvwYUJjr4U';
+          const BASE = 'https://firestore.googleapis.com/v1/projects/neimot-eli/databases/(default)/documents/songs';
+          const docs = [];
+          let token = '';
+          do {
+            const url = `${BASE}?key=${KEY}&pageSize=300${token ? '&pageToken=' + encodeURIComponent(token) : ''}`;
+            const r = await fetch(url);
+            if (!r.ok) { console.error('Firebase error', r.status, await r.text()); process.exit(1); }
+            const j = await r.json();
+            docs.push(...(j.documents || []));
+            token = j.nextPageToken || '';
+          } while (token);
+          const songs = docs
+            .map((d) => ({ name: d.fields?.name?.stringValue || 'ללא שם', url: d.fields?.url?.stringValue || '', at: d.fields?.createdAt?.timestampValue || d.createTime || '' }))
+            .filter((s) => s.url)
+            .sort((a, b) => a.at.localeCompare(b.at))
+            .map(({ name, url }) => ({ name, url }));
+          // הגנה: לא דורסים גיבוי טוב ברשימה ריקה (למשל אם Firebase חסום)
+          if (!songs.length) { console.error('הרשימה ריקה - הגיבוי לא עודכן'); process.exit(0); }
+          fs.writeFileSync('neimot-site/songs.json', JSON.stringify(songs, null, 1) + '\n');
+          console.log('נשמרו', songs.length, 'שירים');
+          JS
+          node /tmp/backup.mjs
+      - name: שמירה ב-GitHub (רק אם השתנה)
+        run: |
+          git config user.name "songs-backup-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add neimot-site/songs.json
+          git diff --cached --quiet && echo "אין שינוי" || (git commit -m "גיבוי אוטומטי של רשימת השירים" && git push)
