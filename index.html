@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+  <link rel="preload" as="image" href="icons-neimot/neimot-icon-512.png">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TIAMO MUSIC</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 
   <style>
-    /* עיגון מושלם ויציב של תמונת הרקע */
+    /* עיגון מלא ויציב של תמונת הרקע כך שתשאר סטטית לחלוטין במקום */
     .bg-container {
       position: fixed;
       top: 0;
@@ -19,11 +21,10 @@
       right: 0;
       width: auto;
       height: 100vh;
-      height: 100lvh; /* גובה המסך המלא גם כשסרגל הכתובת בנייד מתכווץ – בלי פס ריק בגלילה */
+      height: 100lvh;
       z-index: -2;
       overflow: hidden;
       background-color: #1a1a1a;
-      pointer-events: none;
     }
 
     .bg-container img {
@@ -41,36 +42,22 @@
       right: 0;
       width: auto;
       height: 100vh;
-      height: 100lvh; /* גובה המסך המלא גם כשסרגל הכתובת בנייד מתכווץ – בלי פס ריק בגלילה */
+      height: 100lvh;
       z-index: -1;
       background: rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(1px);
-      -webkit-backdrop-filter: blur(1px);
-      pointer-events: none;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
+    body {
       min-height: 100vh;
-      font-family: Arial, sans-serif;
+      margin: 0;
       color: #ffffff;
-      background-color: #1a1a1a;
-      overflow-x: hidden;
-    }
-
-    /* חשוב: ה-body חייב להיות שקוף, אחרת הצבע האפור שלו מכסה את תמונת הרקע (שנמצאת מתחתיו ב-z-index שלילי) */
-    body {
-      background-color: transparent;
-    }
-
-    body {
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 20px 15px 120px 15px;
       position: relative;
+      font-family: Arial, sans-serif;
     }
   
     header, .grid-container, footer, .modal {
@@ -122,6 +109,7 @@
       letter-spacing: 0.5px;
     }
 
+    /* אזור כפתורי הפעולה למעלה */
     .top-actions {
       display: flex;
       gap: 12px;
@@ -148,6 +136,7 @@
       transform: translateY(-2px);
     }
 
+    /* עיצוב מודרני, תלת-מימדי ויוקרתי ללחצן עצירת הניגון */
     .global-stop-btn {
       background: linear-gradient(135deg, rgba(231, 76, 60, 0.4) 0%, rgba(192, 57, 43, 0.2) 100%);
       backdrop-filter: blur(16px);
@@ -172,11 +161,19 @@
     .global-stop-btn i {
       color: #ff6b6b;
       font-size: 1rem;
+      transition: transform 0.3s ease;
     }
 
     .global-stop-btn:hover {
       background: linear-gradient(135deg, rgba(231, 76, 60, 0.6) 0%, rgba(192, 57, 43, 0.4) 100%);
       transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(231, 76, 60, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      border-top-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .global-stop-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
   
     .grid-container {
@@ -203,7 +200,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s;
       position: relative;
       cursor: grab;
     }
@@ -226,7 +223,7 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .song-title {
@@ -256,6 +253,7 @@
       align-items: center;
       justify-content: center;
       transition: all 0.2s;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.3);
     }
 
     .move-btn:hover {
@@ -263,6 +261,7 @@
       transform: scale(1.1);
     }
 
+    /* עיצוב רצועת הפידבק והלייקים בכרטיס השיר */
     .card-footer-feedback {
       display: flex;
       justify-content: space-between;
@@ -277,12 +276,12 @@
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.3);
       color: #ffffff;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       transition: all 0.2s;
     }
 
@@ -322,7 +321,7 @@
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 12px;
       cursor: pointer;
       font-size: 0.8rem;
@@ -335,7 +334,7 @@
 
     .seek-slider {
       width: 95%;
-      margin: 8px 0;
+      margin: 10px 0;
       accent-color: #2ecc71;
       cursor: pointer;
       height: 6px;
@@ -354,6 +353,11 @@
       background: #ffffff;
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(0,0,0,0.6);
+      transition: transform 0.2s;
+    }
+
+    .seek-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
     }
 
     .controls-group {
@@ -377,16 +381,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .action-btn:hover {
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
       transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .action-btn.play-active {
       background: linear-gradient(to bottom, #2ecc71, #27ae60);
       border-color: #2ecc71;
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(46, 204, 113, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
   
     .modal {
@@ -407,7 +415,7 @@
       border-radius: 24px;
       padding: 30px;
       width: 100%;
-      max-width: 550px;
+      max-width: 500px;
       color: #fff;
       max-height: 90vh;
       overflow-y: auto;
@@ -429,6 +437,7 @@
       color: #fff;
       font-size: 1.5rem;
       cursor: pointer;
+      transition: color 0.2s;
     }
 
     .close-btn:hover {
@@ -443,7 +452,7 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
   
-    .form-group input[type="text"], .form-group textarea {
+    .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="password"], .form-group textarea {
       width: 100%;
       padding: 12px;
       border-radius: 10px;
@@ -453,12 +462,22 @@
       font-size: 0.95rem;
       box-sizing: border-box;
       outline: none;
+      transition: border-color 0.2s;
       margin-top: 5px;
       font-family: Arial, sans-serif;
     }
 
-    .form-group input:focus, .form-group textarea:focus {
+    .form-group input[type="text"]:focus, .form-group input[type="email"]:focus, .form-group input[type="password"]:focus, .form-group textarea:focus {
       border-color: #2ecc71;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.55); }
+    .form-group input[type="email"] { direction: rtl; text-align: right; }
+    .form-group input:-webkit-autofill {
+      -webkit-text-fill-color: #fff;
+      -webkit-box-shadow: 0 0 0 1000px #2a2a2a inset;
+      caret-color: #fff;
     }
   
     .save-btn {
@@ -472,11 +491,13 @@
       font-size: 1rem;
       cursor: pointer;
       margin-top: 10px;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
     }
 
     .save-btn:hover {
       background: #27ae60;
+      transform: translateY(-2px);
     }
   
     .admin-song-list {
@@ -560,18 +581,101 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.85rem;
+      transition: background 0.2s, transform 0.2s;
     }
 
     .delete-btn:hover {
       background: #c0392b;
+      transform: scale(1.05);
     }
+  </style>
+  <!-- התקנה כאפליקציה במסך הבית (אנדרואיד + אייפון) -->
+  <link rel="manifest" href="manifest.webmanifest?v=3">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="apple-touch-icon" href="icons-neimot/neimot-apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons-neimot/neimot-favicon-48.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEIMOT-ELI">
+  <style>
+    /* ===== מצב נהיגה ===== */
+    .drive-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 14px}
+    .drive-row .drive-btn{margin:0}
+    .home-add-btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:rgba(14,12,10,.85);color:#f6dc95;border:1.5px solid #d4af37;border-radius:14px;padding:6px 10px;font-size:11px;font-weight:bold;cursor:pointer;line-height:1.1}
+    .home-add-btn i{font-size:18px}
+    .home-add-btn[hidden]{display:none}
+    @media (hover:hover) and (pointer:fine){.home-add-btn{display:none}}
+    @media (display-mode:standalone){.home-add-btn{display:none}}
+    .drive-btn{display:inline-flex;align-items:center;gap:8px;margin:0 auto 14px;background:linear-gradient(135deg,#2ecc71,#16a085);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:12px 26px;font-weight:bold;font-size:17px;cursor:pointer;box-shadow:0 6px 18px rgba(46,204,113,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+    #driveMode{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
+      background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.8)),url('REKA.jpeg') center/cover no-repeat,url('https://david24101942-neimot.github.io/NEIMOT-ELI/REKA.jpeg') center/cover no-repeat,#0b0b0b;color:#fff;text-align:center;user-select:none;-webkit-user-select:none}
+    #driveMode.open{display:flex}
+    .dm-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .dm-exit{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:14px 22px;font-size:20px;font-weight:bold;cursor:pointer}
+    .dm-brand{font-size:20px;font-weight:900;letter-spacing:2px;color:#f3c653}
+    .dm-info{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%}
+    .dm-label{font-size:18px;color:#cbd5e1}
+    .dm-title{font-size:clamp(34px,8vw,64px);font-weight:900;line-height:1.15;text-shadow:0 4px 18px rgba(0,0,0,.8);word-break:break-word}
+    .dm-count{font-size:18px;color:#cbd5e1}
+    .dm-bar{width:min(700px,100%);height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden;margin:6px auto 0;direction:ltr}
+    .dm-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#f3c653)}
+    .dm-controls{direction:ltr;display:flex;gap:4vw;justify-content:center;align-items:center;width:100%;margin-bottom:10px}
+    .dm-c{width:clamp(96px,24vw,170px);height:clamp(96px,24vw,170px);border-radius:50%;border:2px solid rgba(255,255,255,.45);color:#fff;font-size:clamp(38px,9vw,64px);cursor:pointer;
+      background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 50%,rgba(0,0,0,.15) 51%),rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.5);display:grid;place-items:center}
+    .dm-c.main{width:clamp(120px,30vw,210px);height:clamp(120px,30vw,210px);background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.1) 50%,rgba(0,0,0,.1) 51%),linear-gradient(135deg,#2ecc71,#16a085)}
+    .dm-c:active{transform:scale(.94)}
+    @media (orientation:landscape) and (max-height:520px){.dm-info{gap:4px}.dm-title{font-size:clamp(28px,6vh,48px)}}
   </style>
 </head>
 <body>
+  <!-- פתיחה מהאייקון: האייקון מוצג בגדול ומתמוסס בעדינות (רק כשנפתח כאפליקציה) -->
+  <style>
+    #appSplash{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#0b0b0b;transition:opacity 2.2s ease-in}
+    #appSplash img{width:min(100vw,100vh);height:min(100vw,100vh);object-fit:contain;will-change:transform,opacity;transform:scale(var(--s0,.3));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+    #appSplash.full img{transform:scale(1)}
+    #appSplash.out{opacity:0;pointer-events:none}
+    #appSplash.out img{transform:scale(2.4);opacity:0;filter:blur(8px);transition:transform 2.4s cubic-bezier(.4,0,.2,1),opacity 2.2s ease-in,filter 2.4s ease-in}
+  </style>
+  <script>
+  (function(){
+    var app = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || /[?&]source=app/.test(location.search);
+    try { if (!app || sessionStorage.getItem('neimotSplash')) return; sessionStorage.setItem('neimotSplash','1'); } catch(e) { if (!app) return; }
+    var d = document.createElement('div'); d.id = 'appSplash';
+    d.innerHTML = '<img src="icons-neimot/neimot-icon-512.png" alt="NEIMOT-ELI">';
+    var side = Math.min(innerWidth, innerHeight);
+    d.style.setProperty('--s0', Math.min(1, 128 / side));  /* מתחיל בגודל האייקון של מסך הפתיחה של אנדרואיד */
+    document.body.appendChild(d);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add('full'); }); });
+    var gone = false;
+    function go(){ if (gone) return; gone = true; d.classList.add('out'); setTimeout(function(){ d.remove(); }, 2600); }
+    setTimeout(go, 2500);
+    d.addEventListener('click', go);
+  })();
+  </script>
+  <!-- מסך מצב נהיגה: כפתורים ענקיים, בלי צורך לחפש ברשימה -->
+  <div id="driveMode" role="dialog" aria-label="מצב נהיגה">
+    <div class="dm-top">
+      <div class="dm-brand">TIAMO MUSIC</div>
+      <button class="dm-exit" onclick="closeDriveMode()"><i class="fas fa-list"></i> חזרה לרשימה</button>
+    </div>
+    <div class="dm-info">
+      <div class="dm-label">מתנגן עכשיו</div>
+      <div class="dm-title" id="dmTitle">לחץ ▶ כדי להתחיל</div>
+      <div class="dm-count" id="dmCount"></div>
+      <div class="dm-bar"><span id="dmBar"></span></div>
+    </div>
+    <div class="dm-controls">
+      <button class="dm-c" onclick="drivePrev()" aria-label="שיר קודם"><i class="fas fa-backward-step"></i></button>
+      <button class="dm-c main" onclick="drivePlayPause()" aria-label="נגן או השהה"><i class="fas fa-play" id="dmPlayIcon"></i></button>
+      <button class="dm-c" onclick="driveNext()" aria-label="שיר הבא"><i class="fas fa-forward-step"></i></button>
+    </div>
+  </div>
 
-  <!-- תמונת הרקע מתחברת ישירות לקובץ REKA.jpeg שנמצא אצל בגיטהאב -->
+
+  <!-- תמונת הרקע בדיוק לפי הקוד המקורי והתקין שלך -->
   <div class="bg-container">
-    <img src="REKA.jpeg" alt="Background" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1920&auto=format&fit=crop';">
+    <img src="REKA.jpeg" alt="" onerror="this.onerror=null;this.src='https://david24101942-neimot.github.io/NEIMOT-ELI/REKA.jpeg'">
   </div>
   <div class="bg-overlay"></div>
 
@@ -582,6 +686,11 @@
     </div><br>
     <div class="sub-credits">כל הזכויות שמורות ליוצרי הלחנים המקוריים בלבד ! נוצר בעזרת Ai , עריכה ועיצוב - אלי מזרחי</div>
     
+    <!-- אזור הכפתורים העליונים המעודכן והמודרני -->
+    <div class="drive-row">
+      <button class="drive-btn" onclick="openDriveMode()"><i class="fas fa-car"></i> מצב נהיגה</button>
+      <button class="home-add-btn" id="homeAddBtn" type="button" title="הוסף לדף הבית" aria-label="הוסף לדף הבית"><i class="fas fa-mobile-alt"></i><span>הוסף לדף הבית</span></button>
+    </div>
     <div class="top-actions">
       <button class="global-stop-btn" onclick="stopSong()"><i class="fas fa-stop-circle"></i> עצירת ניגון</button>
       <button class="admin-btn" onclick="checkAdminPassword()"><i class="fas fa-cog"></i> ניהול שירים</button>
@@ -591,6 +700,21 @@
   <div class="grid-container" id="songsContainer"></div>
 
   <!-- Modal Admin Panel -->
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-content" style="max-width:420px">
+      <div class="modal-header">
+        <h3>כניסת מנהל</h3>
+        <button class="close-btn" onclick="closeAdminLogin()">&times;</button>
+      </div>
+      <form class="form-section" id="adminLoginForm" method="post" action="#" onsubmit="event.preventDefault(); doAdminLogin();">
+        <div class="form-group"><input type="email" id="adminEmail" name="email" placeholder="אימייל של המנהל" autocomplete="username email" required></div>
+        <div class="form-group"><input type="password" id="adminPass" name="password" placeholder="סיסמה" autocomplete="current-password" required></div>
+        <button type="submit" class="save-btn">כניסה</button>
+        <p id="adminLoginMsg" style="margin-top:10px;color:#ffb4b4"></p>
+      </form>
+    </div>
+  </div>
+
   <div class="modal" id="adminModal">
     <div class="modal-content">
       <div class="modal-header">
@@ -604,6 +728,12 @@
           <input type="text" id="songUrlInput" placeholder="הדבק כאן את הקישור מ-GitHub...">
         </div>
         <button class="save-btn" onclick="addSongAutomatic()">הוסף שיר</button>
+      </div>
+
+      <div class="form-section">
+        <h4>גיבוי ויציאה</h4>
+        <button class="save-btn" onclick="downloadSongsBackup()">📥 הורד גיבוי של רשימת השירים (songs.json)</button>
+        <button class="save-btn" style="margin-top:8px;background:#555" onclick="adminLogout()">יציאה מניהול</button>
       </div>
 
       <div class="admin-song-list">
@@ -638,12 +768,13 @@
 
   <script>
     const firebaseConfig = {
-      apiKey: "AIzaSyBlApQsdFF5iIrcswhtn_jSATvwYUJiz4U",
+      apiKey: "AIzaSyBlAp4pQsdFF5Irswhtn_jSATvwYUJjr4U",
       authDomain: "neimot-eli.firebaseapp.com",
       projectId: "neimot-eli",
-      storageBucket: "neimot-eli.appspot.com",
-      messagingSenderId: "1098881478531",
-      appId: "1:1098881478531:web:e91c6acsb1872d56ea78b6"
+      storageBucket: "neimot-eli.firebasestorage.app",
+      messagingSenderId: "1098081478531",
+      appId: "1:1098081478531:web:e91c6acab1872d56ea78b6",
+      measurementId: "G-0J0LDWQNSH"
     };
 
     firebase.initializeApp(firebaseConfig);
@@ -655,7 +786,26 @@
     let currentlyPlayingSongId = null;
     let activeCommentSongId = null;
 
-    const ADMIN_ENCODED = "VEFMSTIwMjY=";
+    /* רשימת השירים מגיעה מ-Firebase. אם Firebase לא עונה (חסימה, תקלה, אין אינטרנט למסד),
+       מוצגת רשימת גיבוי: קודם הרשימה האחרונה שנשמרה במכשיר, ואם אין - הקובץ songs.json באתר.
+       כך השירים לא נעלמים אף פעם. */
+    const SONGS_CACHE_KEY = 'tiamo_songs_cache';
+    let gotServerSongs = false;
+    let usingBackup = false;
+
+    async function loadBackupSongs(reason) {
+      if (gotServerSongs || usingBackup) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(SONGS_CACHE_KEY) || '[]'); } catch (e) { list = []; }
+      if (!list.length) {
+        try { const r = await fetch('songs.json', { cache: 'no-store' }); if (r.ok) list = await r.json(); } catch (e) { list = []; }
+      }
+      if (gotServerSongs || !Array.isArray(list) || !list.length) return;
+      usingBackup = true;
+      console.warn('[songs] רשימת גיבוי (' + reason + ')');
+      useSongs(list.map((s, i) => ({ id: s.id || ('backup-' + i), name: s.name || 'ללא שם', url: s.url || '', likes: 0, comments: [], backup: true })));
+    }
+    setTimeout(() => loadBackupSongs('timeout'), 8000);
 
     db.collection("songs").orderBy("createdAt", "asc").onSnapshot((snapshot) => {
       let serverSongs = [];
@@ -666,10 +816,20 @@
           name: data.name || "ללא שם",
           url: data.url || "",
           likes: data.likes || 0,
-          comments: data.comments || []
+          comments: data.comments || [],
+          createdAt: data.createdAt
         });
       });
+      if (!serverSongs.length) { loadBackupSongs('empty'); return; }
+      gotServerSongs = true; usingBackup = false;
+      try { localStorage.setItem(SONGS_CACHE_KEY, JSON.stringify(serverSongs.map((x) => ({ id: x.id, name: x.name, url: x.url })))); } catch (e) { /* אין מקום */ }
+      useSongs(serverSongs);
+    }, (err) => {
+      console.error('[songs] Firebase:', err);
+      loadBackupSongs('error');
+    });
 
+    function useSongs(serverSongs) {
       let savedOrder = localStorage.getItem('tiamo_user_song_order');
       if (savedOrder) {
         try {
@@ -698,7 +858,7 @@
 
       renderSongs();
       renderAdminList();
-    });
+    }
 
     let autoScrollInterval = null;
 
@@ -748,13 +908,24 @@
           stopAutoScroll();
         });
 
-        card.addEventListener('touchstart', () => {}, { passive: true });
-        card.addEventListener('touchmove', (e) => {
-          handleAutoScroll(e.touches[0].clientY);
+        let touchStartY = 0;
+        card.addEventListener('touchstart', (e) => {
+          touchStartY = e.touches[0].clientY;
         }, { passive: true });
-        card.addEventListener('touchend', () => stopAutoScroll());
 
-        card.addEventListener('dragover', (e) => e.preventDefault());
+        card.addEventListener('touchmove', (e) => {
+          const touchY = e.touches[0].clientY;
+          handleAutoScroll(touchY);
+        }, { passive: true });
+
+        card.addEventListener('touchend', () => {
+          stopAutoScroll();
+        });
+
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+        });
+
         card.addEventListener('drop', (e) => {
           e.preventDefault();
           const fromIndex = parseInt(e.dataTransfer.getData('text/plain'));
@@ -898,6 +1069,7 @@
 
       const orderIds = songs.map(s => s.id);
       localStorage.setItem('tiamo_user_song_order', JSON.stringify(orderIds));
+
       renderSongs();
     }
 
@@ -916,6 +1088,7 @@
 
       const orderIds = songs.map(s => s.id);
       localStorage.setItem('tiamo_user_song_order', JSON.stringify(orderIds));
+
       renderSongs();
     }
 
@@ -965,43 +1138,215 @@
         currentPlayingIndex = index;
         currentlyPlayingSongId = songs[index].id;
         currentAudio.currentTime = slider.value;
-        currentAudio.play().catch(error => {});
+        currentAudio.play().catch(error => {
+          console.log("דפדפן מנע הפעלה אוטומטית:", error);
+        });
         renderSongs();
       }
     }
 
-    currentAudio.addEventListener('ended', () => {
-      if (currentPlayingIndex !== null) {
-        let slider = document.getElementById(`slider-${currentPlayingIndex}`);
-        if (slider) slider.value = 0;
-        
-        let nextIndex = currentPlayingIndex + 1;
-        if (nextIndex < songs.length) {
-          currentAudio.src = songs[nextIndex].url;
-          currentPlayingIndex = nextIndex;
-          currentlyPlayingSongId = songs[nextIndex].id;
-          currentAudio.play().then(() => renderSongs()).catch(() => {
-            currentPlayingIndex = null;
-            currentlyPlayingSongId = null;
-            renderSongs();
-          });
-        } else {
-          currentPlayingIndex = null;
-          currentlyPlayingSongId = null;
-          renderSongs();
-        }
+    // ===== נגן רציף ויציב =====
+    // מעבר לשיר הבא: בסוף הרשימה חוזרים להתחלה, ושיר שנכשל בטעינה מדולג אוטומטית
+    let skipGuard = 0;            // מונע לולאה אינסופית אם כל השירים נכשלים
+    let stallTimer = null;
+
+    function nextIndexFrom(i) {
+      if (!songs.length) return null;
+      return (i + 1) % songs.length;
+    }
+
+    function autoPlayIndex(index) {
+      if (index === null || !songs[index]) return;
+      currentAudio.src = songs[index].url;
+      currentPlayingIndex = index;
+      currentlyPlayingSongId = songs[index].id;
+      updateMediaSession();
+      currentAudio.play().then(() => {
+        renderSongs();
+      }).catch(error => {
+        // הדפדפן חסם (בדרך כלל מסך נעול/חיסכון בסוללה) – לא מאפסים את הרשימה,
+        // אלא מנסים שוב ברגע שהמשתמש חוזר לדף
+        console.log("מעבר אוטומטי נחסם על ידי הדפדפן, ננסה שוב כשהדף יחזור לפוקוס:", error);
+        pendingResume = true;
+        renderSongs();
+      });
+    }
+
+    function goNext() {
+      if (currentPlayingIndex === null) return;
+      let slider = document.getElementById(`slider-${currentPlayingIndex}`);
+      if (slider) slider.value = 0;
+      autoPlayIndex(nextIndexFrom(currentPlayingIndex));
+    }
+
+    let pendingResume = false;
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && pendingResume && currentPlayingIndex !== null) {
+        pendingResume = false;
+        currentAudio.play().then(renderSongs).catch(() => {});
       }
     });
 
-    function checkAdminPassword() {
-      let password = prompt("אנא הזן סיסמת ניהול:");
-      if (password === null) return;
-      
-      if (btoa(password.trim()) === ADMIN_ENCODED) {
-        openAdmin();
-      } else {
-        alert("סיסמה שגויה!");
+    currentAudio.addEventListener('playing', () => { skipGuard = 0; clearTimeout(stallTimer); });
+
+    currentAudio.addEventListener('ended', () => {
+      goNext();
+    });
+
+    // שיר שלא נטען (קישור שבור / תקלת רשת) – מדלגים לבא במקום להיתקע
+    currentAudio.addEventListener('error', () => {
+      if (currentPlayingIndex === null || !currentAudio.src) return;
+      if (++skipGuard > songs.length) { skipGuard = 0; return; }
+      console.log("שגיאה בטעינת השיר, מדלג לשיר הבא");
+      goNext();
+    });
+
+    // רשת איטית: אם השיר "תקוע" בטעינה יותר מ-20 שניות – מנסים לטעון אותו מחדש מאותה נקודה
+    function armStallTimer() {
+      clearTimeout(stallTimer);
+      stallTimer = setTimeout(() => {
+        if (currentPlayingIndex === null || currentAudio.paused) return;
+        let t = currentAudio.currentTime;
+        currentAudio.load();
+        currentAudio.currentTime = t;
+        currentAudio.play().catch(() => {});
+      }, 20000);
+    }
+    currentAudio.addEventListener('stalled', armStallTimer);
+    currentAudio.addEventListener('waiting', armStallTimer);
+    currentAudio.addEventListener('canplay', () => clearTimeout(stallTimer));
+
+    // שליטה ממסך הנעילה / אוזניות, ועוזר לדפדפן להמשיך לנגן ברקע
+    function updateMediaSession() {
+      if (!('mediaSession' in navigator) || currentPlayingIndex === null || !songs[currentPlayingIndex]) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: songs[currentPlayingIndex].name,
+          artist: 'TIAMO MUSIC',
+          artwork: [{ src: 'https://david24101942-neimot.github.io/NEIMOT-ELI/REKA.jpeg', sizes: '1024x1024', type: 'image/jpeg' }]
+        });
+      } catch (e) {}
+    }
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler('nexttrack', () => goNext());
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+          if (currentPlayingIndex === null) return;
+          autoPlayIndex((currentPlayingIndex - 1 + songs.length) % songs.length);
+        });
+        navigator.mediaSession.setActionHandler('play', () => currentAudio.play().then(renderSongs).catch(() => {}));
+        navigator.mediaSession.setActionHandler('pause', () => pauseSong());
+      } catch (e) {}
+    }
+    currentAudio.addEventListener('play', updateMediaSession);
+
+    // ===== מצב נהיגה =====
+    let wakeLock = null;
+    async function openDriveMode() {
+      document.getElementById('driveMode').classList.add('open');
+      try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (e) {}
+      try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      updateDriveUI();
+    }
+    function closeDriveMode() {
+      document.getElementById('driveMode').classList.remove('open');
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+      try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', async () => {
+      if (!document.hidden && document.getElementById('driveMode').classList.contains('open') && 'wakeLock' in navigator) {
+        try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
       }
+    });
+    function drivePlayPause() {
+      if (!songs.length) return;
+      if (currentPlayingIndex === null) { playSong(0); }
+      else if (currentAudio.paused) { currentAudio.play().then(renderSongs).catch(() => {}); }
+      else { pauseSong(); }
+      setTimeout(updateDriveUI, 150);
+    }
+    function driveNext() {
+      if (!songs.length) return;
+      if (currentPlayingIndex === null) playSong(0); else goNext();
+    }
+    function drivePrev() {
+      if (!songs.length) return;
+      if (currentPlayingIndex === null) { playSong(songs.length - 1); return; }
+      // אם השיר מתנגן יותר מ-5 שניות – חוזרים לתחילתו, אחרת לשיר הקודם
+      if (currentAudio.currentTime > 5) { currentAudio.currentTime = 0; return; }
+      autoPlayIndex((currentPlayingIndex - 1 + songs.length) % songs.length);
+    }
+    function updateDriveUI() {
+      const t = document.getElementById('dmTitle'); if (!t) return;
+      if (currentPlayingIndex !== null && songs[currentPlayingIndex]) {
+        t.textContent = songs[currentPlayingIndex].name;
+        document.getElementById('dmCount').textContent = `שיר ${currentPlayingIndex + 1} מתוך ${songs.length}`;
+      } else {
+        t.textContent = 'לחץ ▶ כדי להתחיל';
+        document.getElementById('dmCount').textContent = songs.length ? `${songs.length} שירים ברשימה` : '';
+      }
+      document.getElementById('dmPlayIcon').className = (currentPlayingIndex !== null && !currentAudio.paused) ? 'fas fa-pause' : 'fas fa-play';
+    }
+    ['play', 'pause', 'ended', 'loadstart', 'emptied'].forEach(ev => currentAudio.addEventListener(ev, updateDriveUI));
+    currentAudio.addEventListener('timeupdate', () => {
+      const bar = document.getElementById('dmBar');
+      if (bar && currentAudio.duration) bar.style.width = (currentAudio.currentTime / currentAudio.duration * 100) + '%';
+    });
+    // פתיחה ישירה למצב נהיגה: הוספת #drive לסוף הכתובת
+    if (location.hash === '#drive') setTimeout(openDriveMode, 300);
+
+    // התקנה כאפליקציה
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+
+    /* כניסת מנהל: חשבון מנהל ב-Firebase Authentication (אימייל וסיסמה).
+       רק מנהל מחובר יכול להוסיף ולמחוק שירים (כך מוגדר גם בכללי Firestore). */
+    // המנהל נשאר מחובר בדפדפן הזה גם אחרי סגירה ופתיחה מחדש (עד לחיצה על "התנתקות")
+    firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    // מחכים שהדפדפן ישחזר את החיבור השמור לפני שמחליטים אם להציג את חלון הכניסה
+    const adminAuthReady = new Promise((resolve) => {
+      const stop = firebase.auth().onAuthStateChanged(() => { stop(); resolve(); });
+    });
+    async function checkAdminPassword() {
+      await adminAuthReady;
+      if (firebase.auth().currentUser) { openAdmin(); return; }
+      document.getElementById('adminLoginModal').style.display = 'flex';
+      document.getElementById('adminLoginMsg').textContent = '';
+      let saved = '';
+      try { saved = localStorage.getItem('neimotAdminEmail') || ''; } catch (e) {}
+      const emailEl = document.getElementById('adminEmail');
+      if (saved && !emailEl.value) emailEl.value = saved;
+      setTimeout(() => (emailEl.value ? document.getElementById('adminPass') : emailEl).focus(), 50);
+    }
+    function closeAdminLogin() { document.getElementById('adminLoginModal').style.display = 'none'; }
+    async function doAdminLogin() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      const msg = document.getElementById('adminLoginMsg');
+      if (!email || !pass) { msg.textContent = 'נא למלא אימייל וסיסמה'; return; }
+      msg.textContent = 'מתחבר...';
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email, pass);
+        try { localStorage.setItem('neimotAdminEmail', email); } catch (e) {}
+        // מאפשר לכרום להציע "לשמור את הסיסמה?"
+        if (window.PasswordCredential && navigator.credentials) {
+          try { await navigator.credentials.store(new PasswordCredential({ id: email, password: pass })); } catch (e) {}
+        }
+        document.getElementById('adminPass').value = '';
+        closeAdminLogin(); openAdmin();
+      } catch (e) {
+        msg.textContent = (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') ? 'אימייל או סיסמה שגויים' : ('הכניסה נכשלה: ' + (e.code || e.message));
+      }
+    }
+    async function adminLogout() { await firebase.auth().signOut(); closeAdmin(); }
+    /* גיבוי: מוריד את רשימת השירים הנוכחית כקובץ songs.json, להעלאה לאתר (תיקייה neimot-site) */
+    function downloadSongsBackup() {
+      const list = songs.filter((x) => !x.backup).map((x) => ({ name: x.name, url: x.url }));
+      if (!list.length) { alert('אין רשימה מ-Firebase לגבות כרגע'); return; }
+      const blob = new Blob([JSON.stringify(list, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'songs.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }
 
     function openAdmin() {
@@ -1029,21 +1374,24 @@
       let decodedFileName = decodeURIComponent(encodedFileName);
       let cleanSongName = decodedFileName.replace(/\.mp3$/i, '');
 
-      await db.collection("songs").add({
-        name: cleanSongName,
-        url: rawUrl,
-        likes: 0,
-        comments: [],
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      try {
+        await db.collection("songs").add({
+          name: cleanSongName,
+          url: rawUrl,
+          likes: 0,
+          comments: [],
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (e) { alert('ההוספה נכשלה: ' + (e.code === 'permission-denied' ? 'צריך להתחבר כמנהל' : e.message)); return; }
 
       document.getElementById('songUrlInput').value = '';
-      alert(`השיר "${cleanSongName}" נוסף בהצלחה!`);
+      alert(`השיר "${cleanSongName}" נוסף בהצלחה ויתעדכן מיידית בכל המכשירים!`);
     }
 
     async function deleteSong(id) {
       if (confirm("האם אתה בטוח שברצונך למחוק שיר זה ואת כל הפידבקים שלו?")) {
-        await db.collection("songs").doc(id).delete();
+        try { await db.collection("songs").doc(id).delete(); }
+        catch (e) { alert('המחיקה נכשלה: ' + (e.code === 'permission-denied' ? 'צריך להתחבר כמנהל' : e.message)); }
       }
     }
 
@@ -1089,7 +1437,7 @@
         `;
       });
     }
-</script>
-  <script src="/install.js" defer></script></body>
+  </script>
+  <script src="install.js" defer></script>
 </body>
 </html>
